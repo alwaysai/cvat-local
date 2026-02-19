@@ -1,8 +1,28 @@
 services:
   cvat_server:
+    volumes:
+      - /opt/cvat/data:/home/django/data
+      - /opt/cvat/share:/home/django/share
     labels:
       traefik.http.routers.cvat.rule: "Host(`localhost`) && (PathPrefix(`/api/`) || PathPrefix(`/static/`) || PathPrefix(`/admin`) || PathPrefix(`/django-rq`))"
 
   cvat_ui:
     labels:
       traefik.http.routers.cvat-ui.rule: "Host(`localhost`)"
+
+  cvat_worker_annotation:
+    volumes: ["/opt/cvat/data:/home/django/data", "/opt/cvat/share:/home/django/share"]
+  cvat_worker_chunks:
+    volumes: ["/opt/cvat/data:/home/django/data", "/opt/cvat/share:/home/django/share"]
+  cvat_worker_consensus:
+    volumes: ["/opt/cvat/data:/home/django/data", "/opt/cvat/share:/home/django/share"]
+  cvat_worker_export:
+    volumes: ["/opt/cvat/data:/home/django/data", "/opt/cvat/share:/home/django/share"]
+  cvat_worker_import:
+    volumes: ["/opt/cvat/data:/home/django/data", "/opt/cvat/share:/home/django/share"]
+  cvat_worker_quality_reports:
+    volumes: ["/opt/cvat/data:/home/django/data", "/opt/cvat/share:/home/django/share"]
+  cvat_worker_utils:
+    volumes: ["/opt/cvat/data:/home/django/data", "/opt/cvat/share:/home/django/share"]
+  cvat_worker_webhooks:
+    volumes: ["/opt/cvat/data:/home/django/data", "/opt/cvat/share:/home/django/share"]
