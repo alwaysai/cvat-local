@@ -1,0 +1,8 @@
+services:
+  cvat_server:
+    labels:
+      traefik.http.routers.cvat.rule: "Host(`localhost`) && (PathPrefix(`/api/`) || PathPrefix(`/static/`) || PathPrefix(`/admin`) || PathPrefix(`/django-rq`))"
+
+  cvat_ui:
+    labels:
+      traefik.http.routers.cvat-ui.rule: "Host(`localhost`)"
